@@ -28,6 +28,11 @@
   color: #61dafb;
 }
 
+p{
+  font-style: oblique;
+  color: rgb(5, 5, 5);
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
