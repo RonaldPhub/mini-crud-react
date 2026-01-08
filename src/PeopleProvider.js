@@ -1,20 +1,39 @@
 import React, { createContext, useContext, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 // Créer un contexte pour stocker l'état global
 const PeopleContext = createContext();
 
 function PeopleProvider({ children }) {
+  // const [people, setPeople] = useState([
+  //   { id: 1, name: 'Alice', age: 30 },
+  //   { id: 2, name: 'Bob', age: 25 },
+  // ]);
   const [people, setPeople] = useState([
-    { id: 1, name: 'Alice', age: 30 },
-    { id: 2, name: 'Bob', age: 25 },
+    { id: 1, name: 'Alice', age: 30, email: 'alice@hotmail.fr', country: 'France' },
+    { id: 2, name: 'Bob', age: 25, email: 'bob@gmail.com', country: 'Canada' },
   ]);
 
+  // const addPerson = (person) => {
+  //   setPeople([...people, person]);
+  // };
+
   const addPerson = (person) => {
-    setPeople([...people, person]);
+    const personToAdd = { id: people.length + 1, age: 30, ...person };
+    setPeople([...people, personToAdd]);
+    //setPeople([...people, person]);
+  };
+
+  const updatePerson = (id, updatedFields) => {
+    setPeople(prevPeople =>
+      prevPeople.map(p =>
+        p.id === id ? { ...p, ...updatedFields } : p
+      )
+    );
   };
 
   return (
-    <PeopleContext.Provider value={{ people, addPerson }}>
+    <PeopleContext.Provider value={{ people, addPerson, updatePerson }}>
       {children}
     </PeopleContext.Provider>
   );
@@ -24,11 +43,14 @@ function PersonList() {
   const { people } = useContext(PeopleContext);
 
   return (
+
     <div>
       <h2>Liste de Personnes</h2>
       <ul>
         {people.map((person, index) => (
-          <li key={index}>{person.name}</li>
+          <li key={person.id}>
+            <Link to={`/person/${person.id}`}>{person.name}</Link>
+          </li>
         ))}
       </ul>
     </div>
@@ -58,4 +80,4 @@ function AddPerson() {
   );
 }
 
-export { PeopleProvider, PersonList, AddPerson };
+export { PeopleProvider, PersonList, AddPerson, PeopleContext };
